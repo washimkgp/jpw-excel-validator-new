@@ -1,0 +1,93 @@
+# JPW Excel Validator - Sample Config
+# Copy this file, update as needed, and pass with --config path/to/your.yml
+
+sheets:
+  merchant:
+    name: "Merchant Details"
+    id_cols: ["Merchant ID"]
+    key_cols: ["User ID", "Mobile Number", "Phone Number"]
+    required: ["Name", "User ID", "Job Role Code", "Mobile Number"]
+    email_col: "Email"
+    poa_type: "POA Type"
+    poa_number: "POA Number"
+    action_col: "Action"
+
+  partner:
+    name: "Partner Details"
+    id_cols: ["Partner ID"]
+    key_cols: ["User ID", "Mobile Number", "Phone Number"]
+    required: ["Name", "User ID", "Job Role Code", "Mobile Number"]
+    email_col: "Email"
+    poa_type: "POA Type"
+    poa_number: "POA Number"
+    action_col: "Action"
+
+  lead:
+    name: "Lead Details"
+    id_cols: ["Lead ID"]
+    key_cols: ["User ID", "Mobile Number", "Phone Number"]
+    required: ["Name", "User ID", "Job Role Code", "Mobile Number"]
+    email_col: "Email"
+    poa_type: "POA Type"
+    poa_number: "POA Number"
+    action_col: "Action"
+
+  merchant_partner_map:
+    name: "Merchant -Partner Mapping Details"
+    merchant_id: "Merchant ID"
+    partner_id: "Partner ID"
+    required: ["Merchant ID", "Partner ID"]
+    action_col: "Action"
+
+  lead_partner_map:
+    name: "Lead-Partner Mapping Details"
+    lead_id: "Lead ID"
+    partner_id: "Partner ID"
+    required: ["Lead ID", "Partner ID"]
+    action_col: "Action"
+
+# Allowed values for Action (blank is also allowed)
+action_allowed: ["Addition", "Deletion", "Updation"]
+
+# Disallowed placeholder tokens (case-insensitive exact matches)
+invalid_tokens: ["NA", "N/A", "#"]
+
+# Known POA types for light swap-checking (extend as needed)
+known_poa_types:
+  - Aadhaar
+  - Aadhar
+  - PAN
+  - Passport
+  - Voter ID
+  - VoterID
+  - Driving License
+  - Driving Licence
+  - DL
+  - Ration Card
+  - Electricity Bill
+  - Bank Statement
+  - Telephone Bill
+  - Gas Bill
+  - Water Bill
+  - Rent Agreement
+  - Letter from Bank
+  - Letter from Employer
+  - Government ID
+  - GSTIN
+  - Shop License
+
+# Optional: column synonyms (case-insensitive, punctuation & spaces ignored)
+# Add your exact column names or their variants here to improve matching
+synonyms:
+  "User ID": ["user id", "userid", "user_id", "user-id"]
+  "Name": ["name", "full name", "fullname"]
+  "Job Role Code": ["job role code", "jobrolecode", "jrc"]
+  "Mobile Number": ["mobile number", "mobile", "phone number", "phone", "contact number"]
+  "Phone Number": ["phone number", "phone"]
+  "Email": ["email", "email id", "emailid", "e-mail", "mail"]
+  "Action": ["action", "act"]
+  "Partner ID": ["partner id", "partnerid", "partner_id"]
+  "Lead ID": ["lead id", "leadid", "lead_id"]
+  "Merchant ID": ["merchant id", "merchantid", "merchant_id"]
+  "POA Type": ["poa type", "poatype", "proof of address type", "poa"]
+  "POA Number": ["poa number", "poanumber", "poa no", "poa no.", "poa#"]

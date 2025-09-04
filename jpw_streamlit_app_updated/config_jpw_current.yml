@@ -1,0 +1,45 @@
+# JPW Excel Validator - Config for new sheet names
+sheets:
+  merchant:
+    name: "Merchants"
+    id_cols: ["Merchant ID"]
+    key_cols: ["User ID", "Mobile Number", "Phone Number"]
+    required: ["Name", "User ID", "Job Role Code", "Mobile Number"]
+    email_col: "Email"
+    poa_type: "POA Type"
+    poa_number: "POA Number"
+    action_col: "Action"
+
+  partner:
+    name: "Partners"
+    id_cols: ["Partner ID"]
+    key_cols: ["User ID", "Mobile Number", "Phone Number"]
+    required: ["Name", "User ID", "Job Role Code", "Mobile Number"]
+    email_col: "Email"
+    poa_type: "POA Type"
+    poa_number: "POA Number"
+    action_col: "Action"
+
+  lead:
+    name: "Lead"
+    id_cols: ["Lead ID"]
+    key_cols: ["User ID", "Mobile Number", "Phone Number"]
+    required: ["Name", "User ID", "Job Role Code", "Mobile Number"]
+    email_col: "Email"
+    poa_type: "POA Type"
+    poa_number: "POA Number"
+    action_col: "Action"
+
+  merchant_partner_map:
+    name: "PartnerMerchantMapping"
+    merchant_id: "Merchant ID"
+    partner_id: "Partner ID"
+    required: ["Merchant ID", "Partner ID"]
+    action_col: "Action"
+
+  lead_partner_map:
+    name: "Leadpartnermapping"
+    lead_id: "Lead ID"
+    partner_id: "Partner ID"
+    required: ["Lead ID", "Partner ID"]
+    action_col: "Action"
